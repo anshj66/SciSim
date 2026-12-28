@@ -1,0 +1,6 @@
+# Speed: compiled loops for long runs (SciSim works without it, only slower)
+numba>=0.59
+# Second PINN backend (SciSim's own NumPy backend is the default)
+torch>=2.2
+# Tests
+pytest>=7.4

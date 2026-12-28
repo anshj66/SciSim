@@ -1,0 +1,9 @@
+Found in 20 time units of data with noise of standard deviation 0.1:
+  dx/dt = -9.987 x +9.991 y
+  dy/dt = +27.924 x -0.985 y -0.998 x z
+  dz/dt = -2.663 z +0.999 x y
+True system:
+  dx/dt = -10 x + 10 y
+  dy/dt = +28 x - 1 y - 1 x z
+  dz/dt = -2.667 z + 1 x y
+Largest relative coefficient error: 1.52%

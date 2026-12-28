@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SciSim</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323694c'/%3E%3Cpath d='M4 16C8 4 12 4 16 16s8 12 12 0' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/theme.js"></script>
+<script src="/static/vendor/katex/katex.min.js" defer></script>
+<script src="/vendor/plotly.min.js" defer></script>
+<script src="/static/app.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the results</a>
+<header class="bar">
+  <button id="menu" class="quiet" aria-expanded="false" aria-controls="index">Models</button>
+  <a class="brand" href="#/">SciSim</a>
+  <nav aria-label="Pages">
+    <a href="#/saved">Saved<span class="long"> experiments</span></a>
+    <a href="#/reports">Reports</a>
+  </nav>
+  <button id="theme" class="quiet" type="button">Dark</button>
+  <button id="settings" class="quiet" type="button" aria-expanded="false" aria-controls="setup">Set-up</button>
+</header>
+<div class="shell">
+  <nav id="index" aria-label="Models and tools"></nav>
+  <main id="main" tabindex="-1"><p class="loading">Loading the laboratory…</p></main>
+  <aside id="setup" aria-label="Set-up"></aside>
+</div>
+<noscript><p class="loading">SciSim's interface needs JavaScript. The Python package and the command line work without it.</p></noscript>
+</body>
+</html>

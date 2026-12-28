@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scisim"
+version = "1.0.0"
+description = "SciSim: a computational physics and scientific machine learning laboratory"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "scisim/app/static/vendor/**/*LICENSE*"]
+authors = [{ name = "Ansh Jain" }]
+keywords = ["physics", "simulation", "numerical-methods", "chaos", "quantum", "relativity", "pinn", "sindy"]
+classifiers = [
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: MacOS",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "sympy>=1.12",
+  "matplotlib>=3.8",
+  "plotly>=5.18",
+]
+
+[project.optional-dependencies]
+speed = ["numba>=0.59"]
+ml = ["torch>=2.2"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+scisim = "scisim.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["scisim*"]
+
+[tool.setuptools.package-data]
+"scisim.app" = ["static/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "slow: takes more than a few seconds",
+  "browser: needs a local Chrome or Chromium and the playwright package",
+]
+filterwarnings = ["ignore::DeprecationWarning:numba.*"]
+
+[tool.ruff]
+line-length = 120
+exclude = ["build", ".venv"]
+
+[tool.ruff.lint]
+select = ["E9", "F", "B", "W6"]
+ignore = ["B008", "B905", "B023", "B007"]
